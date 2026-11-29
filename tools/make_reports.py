@@ -27,10 +27,10 @@ STUDENTS = [
 def f(x, d=4):
     """Число с d знаками после точки без лишних нулей."""
     if isinstance(x, (int, np.integer)) or float(x).is_integer():
-        return str(int(round(float(x))))
+        return str(int(round(float(x)))).replace('-', '−')
     s = ('%.' + str(d) + 'f') % x
     s = s.rstrip('0').rstrip('.')
-    return '0' if s in ('-0', '') else s
+    return '0' if s in ('-0', '') else s.replace('-', '−')
 
 
 def fs(x, d=4):
@@ -576,7 +576,7 @@ class Work:
         self.header(6)
         D.p('Решение задачи на ЭВМ. Матричная формулировка: найти max z = (c̄, x̄) при A·x̄ ≤ b̄, x̄ ≥ 0, где', bold=True)
         D.mat([[s], [g]], label='c̄ =')
-        D.mat([[f(-1 / g, 4), f(-1 / s, 4)], [str(-s), str(2 * g)], [str(2 * s), str(-g)]], label='A =')
+        D.mat([[f(-1 / g, 4), f(-1 / s, 4)], [f(-s), f(2 * g)], [f(2 * s), f(-g)]], label='A =')
         D.mat([['−0.25'], [str(g * s)], [str(g * s)]], label='b̄ =')
         D.p('Так как linprog ищет минимум, передаём вектор −c̄ (max Z = −min(−Z)).')
         D.box('Скриншот текста программы', self.code(6), width=Cm(14))
